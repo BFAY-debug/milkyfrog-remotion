@@ -1,0 +1,17 @@
+# Normalize line endings: LF in the repository and in every checkout, on every platform.
+* text=auto eol=lf
+
+# Binary assets must never be touched by the text filters.
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.gif binary
+*.mp4 binary
+*.webm binary
+*.woff binary
+*.woff2 binary
+*.ttf binary
+*.otf binary
+*.ico binary
+*.tgz binary

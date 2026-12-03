@@ -1,0 +1,7 @@
+# MilkyFrog-Remotion bundle patch (internal bundle id: milkyfrog-remotion).
+# Host half: registers a Remotion render service; browser half contributes a
+# conversation.view tab (the workbench panel).
+- insert:
+    - id: milkyfrog-remotion
+      name: 'milkyfrog-remotion'
+      config: {}

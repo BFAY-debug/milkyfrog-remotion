@@ -1,0 +1,87 @@
+{
+  "name": "milkyfrog-remotion",
+  "displayName": "MilkyFrog-Remotion",
+  "productName": "MilkyFrog-Remotion",
+  "version": "0.1.0",
+  "description": "MilkyFrog-Remotion — a code-driven Remotion video workbench for DeepSeek Harness.",
+  "type": "module",
+  "license": "MIT",
+  "author": "YG",
+  "homepage": "https://github.com/BFAY-debug/milkyfrog-remotion#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/BFAY-debug/milkyfrog-remotion.git"
+  },
+  "bugs": {
+    "url": "https://github.com/BFAY-debug/milkyfrog-remotion/issues"
+  },
+  "keywords": [
+    "dsh",
+    "deepseek-harness",
+    "plugin",
+    "remotion",
+    "video",
+    "react"
+  ],
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "docs",
+    "!docs/preview.jpg",
+    "!docs/*.png",
+    "icon.svg",
+    "skills",
+    "prompts",
+    "tests",
+    "README.md",
+    "README.en.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "check": "node --check index.js && node --check client.js",
+    "test": "node tests/manifest.test.mjs && node tests/sequence-parser.test.mjs",
+    "test:manifest": "node tests/manifest.test.mjs",
+    "test:parser": "node tests/sequence-parser.test.mjs",
+    "test:clean-profile": "node tests/clean-profile.test.mjs"
+  },
+  "engines": {
+    "dsh": ">=0.2.2-rc.5"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/cordis": "^4.0.4",
+    "@deepseek-ai/dsh-tools": "^0.2.2-rc.2",
+    "@deepseek-ai/dsh-llm": "^0.2.2-rc.2",
+    "@deepseek-ai/dsh-host-webserver": "^0.2.2-rc.2",
+    "@deepseek-ai/dsh-agent": "^0.2.2-rc.2",
+    "@deepseek-ai/dsh-skill": "^0.2.2-rc.2"
+  },
+  "devDependencies": {
+    "typescript": "^5.5.4"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-conversation"
+      ]
+    }
+  },
+  "icon": "./icon.svg"
+}

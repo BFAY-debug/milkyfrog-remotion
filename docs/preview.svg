@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540" role="img" aria-label="MilkyFrog-Remotion 工作台预览">
+  <defs>
+    <linearGradient id="bar" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ff4fa3"/>
+      <stop offset="0.35" stop-color="#ffe14d"/>
+      <stop offset="0.7" stop-color="#3dff88"/>
+      <stop offset="1" stop-color="#35e0ff"/>
+    </linearGradient>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M24 0H0V24" fill="none" stroke="#1b2740" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="960" height="540" fill="#0b0e1a"/>
+  <rect width="960" height="540" fill="url(#grid)" opacity="0.55"/>
+  <rect x="0" y="0" width="960" height="64" fill="#05060c"/>
+  <rect x="0" y="62" width="960" height="3" fill="url(#bar)"/>
+  <image href="data:image/webp;base64,UklGRtoMAABXRUJQVlA4WAoAAAAQAAAAXwAAXwAAQUxQSOcDAAABoEVtmyFJ+uKPHM/atm3btm3btm3zyrZtjG3bnvjj/5adiDh7HRETgAZKAcAte+h5d7z565hRo4d+8OZrVx+76cIApHBI3ztg8ZPv/G0CS1r/R49cGoB3iYkA6905iiRNVaOZWdSokSSnvXLsgoBPyXlgx/cCqSEay8agJPue3x5OkhFgrVdIBmPFpkp2PtrBJyJwV8ykqbHOqOSHK6BIwmOJN0ll7VE5fFv4BDyW6sRgbGLgpKPhG+exVCcGNjSSZ6BomGCpTgxsbIxzd4RvlGCJTlQ2OHLCNpAGOWn9MQMbrRzcUVxzPJ5gYMOVN8E3xmN7qjXNom4KaYhz7TszsvHKb8S5ZngcQ2WCyn3hm+GKXy2RDyGN8NiNkUna7I3gmyB4mSGNwLtQNECw/FRaGpED54Grr8CpVCZq3Bq+Po8XLaQS7DIUtTnMM4wxFeW7kNoEm9OYqnHkfHB1FTiNmtCc5SH13c+QDCP3hK9L8BE1ncA7UdTk0KYvYzrKzyA1CVadQ0vpu9o8dmdkusYR88LVU+BihqSmLVnfVUnRbCv4ejzuTytyn7oE71NTCrwCRS3O+V8Z07qyLnQYRUvrcfhaBCtNT0v5IaQWj81pTOtzuDpcgcOoSRlHzgtXlfcCuOsYkiLjBlKIeF/OOwDzLIi3qGkpj8K/+5Y5AXZ6+Kvho36YwcSN3d/99uuvb9wcENcCAXb8gJn9fl9A/kPQ4S7SgkZTSy/qP418rAPkXzyW+5mmzKxG/rIcPADBct0YmOHAbstBIFiuGwOzHNhtEYi0+Y6BmQ58XQSnci6zHXg4Fh5oMV9qv7W+kJEZN9vrE9OcKW8dRstZ5Pdj8mYcMyp7Y3I39FeLOVN77UFqzozHrD/TLF/RBi+IRxjyFXgJ3LITGXOl/GUeERwyV2OelJPWhMDjUlrMkTIcAg84j8uUITsWOPEwePxTsM9ARstLJH9cFx7/7rHYi8xr5LRrO8Djvz1wzhzLSOTPawKClkqBWxiyETloCRQOLW8lh2dE+T4KlC3cNRmJ7FvAlRG8Sc2GcfT8pRzmGULLBiP3gC8hWH5uTgIvQFFqXc3LY6UKHExlPpUfQUrdwJCRyO4oW+DBzHSp4L7MdK3g/v9992amWwUnULPyRymPjcwyEvgSfAmHRSfTcnI9ihJw+I6aj8id4csUuIUhG8axC8GVEWxolo3Al+BR1rk2vS3mIvLACuBxPjUT0bq3dq6cc/MMspgH5cXwqNDjXGoWog1fwLkqnLTrxJgD5cXwqNRjZ6qlp/y2nbhq4PEsY3IWZ28Cj4qdzNudMTXlo/Co3GPPkJpx1LJOWgYAVlA4IMwIAAAwKwCdASpgAGAAPikQhkIhoQuOPrIMAUJaADMi21Jl7v+Rn5AfLbXP7N+Cf3Q6W0zfYJ+w+2nts+KT0/PNH+zv7d+1F6mvQA/VzrWv2j9gD9gPTG/b34KP2u/cj4Av2J//Waq/hB+kvgH5fr2gypfe5/sfyq5qu4z/2HIrTKP6p5++dn6Q/7HuCfyb+mf6f7fvAj6LX62NPuIK+owelib6YN7N8fa81J6kjKepwA/lmxTAlh/IpueJ0ngIPEi6o+9HoJVoYbcO8Ol5pCKokaPZF2Jr2mGP+tQ0PYvIzvVq3If1pJlf7e76Zl4zLWADTUCRNdKlEiZM/Xrbrkczh0LP+mwkhy+xQQ0Bn2piY9rtpf8ITMYefel3axV7r+Og6v8m/SpwmHzawl05UTETAJxf26gAdzn7LUArmu8yQKKkInKn68dOMz6he+RXqC5Oq+cJQsV3LR9AG30jlua6Xl52cEAA/v+rUVN0V7yVxXyCBekuQ9tg/F7O6Dvb9rdn77xJeb54A467j39F/3MjdZ12J1wK8z+vgLbJI/O7CnVl5ztsyJ1z+8z+SnkEBLZTnLyDDJPBkoecL3P1iUTY/O6Qz6mD7erMzcKxCMBp1E786UdSVNx4mh140e6MGwvSu3+br5sRMg5GTpTL1LhX82unAPg3fkvh8qKj2Jolncd4VvuX97dqq2+c60uf+RwFHQklgG6nmCjIYSeDpbV/8FK5JzVCzLZjCZiU/9DTWd/UQKQRlQbp+ecJdybs+JjjYn3F2LxYuMAgoiyOm8HMJ1t0+n/8kvALb/NwLjh78Cqtn3VYrDBDWTPcbtd0CpXhXwJXh57kPYy7MAT692Y19bxiUBaWGOBvrZ0pWOmmF9onaSMP4MVgeuZOjRLCTMd24XFcJowct65+/yCcf5gElLtdDA3yrJYU3sZ++9l/kXmMY3C8S2d+VE6z0ieYKTYhoqz0nqyd4PmlGHP5EemAL5YN18LyDg5BcPCZty+okuXvEBtUt9n5Pq6RmL+023/8iO4R5OHhX522P/Q7Q/w7Dy4jkTFDwzZRdi6+i+FwrBfn0TwSzwbM6mY0Wf/+cn8qNXaLFG+QzzEGaksRc/f6mGfUnifXlf/5QH/Qo/8h7//df6KqUrWMp77iJ0GoHPMMRgkt+ycgpup08J4FUPQNCH80Iv5ITELheKgf/78kdu70x9NiPd6kJ10iUgYlGdNvRVf72zanGWFJZjm2W3/fcpURl6ps0ndWK5evhPiVug6vzF0/P6TPOh2z5GkLMC3XEJqs4VpP4eBPJxH2TxX/0oSJiMfQK+GRqC1ns9go6t+/v0rU4Tl3kiASiJK8+u6vexKOPa+TnAvXO+aaS44Xy/s19EvSFlQMGW9dEsJxszLbzHiwMsRAP69YPla5vj2CRK3aCg5wnVVCZZTdtHKZI8ytQIA2umavA6i8W9/+ej3RvRqJUHlPlajqMFgnSKVTPlOtWfYkwe2M1mRIG1gAglGzsjpW32zm/OX393Wf+Ilo36bxrPFrvNmU8tC1Ww3Tj39YbJ5j/T1TXdKMzLMQhfOaVd73aiCgKk4G6MdIwOMI4eg1iXmocNVz4ne++J16Jv9uAj++bai1rtBmgq8AeFPznhWFLm/Vb3qS2X7T0xvDPUTW9PKK0K/ifvKSofinFKqkqfwn3WKCd1cxb3pjrbK/N+e32ytVcy0cff/3+45QGATEBPb+I/L6c5Hj4e01o4Eo5NogOLjXs4mtz7mGIfyldM5wBgJNUbv5iPs+/dX1Y0x0L0Kuhf7DJZgxOhN0HNj+kvFW5jOWNpKhwLZ2jVnFxYQAOqbp8y6idvKfH4xCyvnlkujDx9q06na92BjZUFPB7mjxOC9Vv5LYQ6W/0VUfotz6BW4Vz1fadCf+YytMPVZgsi67prVvSFZLTZE9/3mFrPsk7W2JSIz0tzcCBwsqnsBa5xfpW2P7Rte4BICZD3QJiW4pwmsqxNg/6d3/n/L/P2AhcFwwPE7JVafh5ECk26le7kzwvg/lc3gLJgTJySsrPJaOERH542aumY2q6w8e5/DdOsrvhMOyG+WCwhbu/u8KQdJcS3KeKoQ7F6lEYc3fYqb75UAgsI6jhYjwGBT/wv7wVj6bKC5iHv7jx/FU1/8PzKgnNK6wcG+42adRZ7RhuRnCp13hkTczY1sGrszwZsv1X0IepO2ekfnauMNJjThWejbXe2a+YqO2l0q5kMqcp8j8txOb6LqrC/Epj/NtnjusE2eLISRtQCJZNXnT8uFRgU9svSG/Gd9Eq3BGm/6pHS6jUpS1mQ9ZJEBHmH50OwXZohw1YG68yDNcn0/R9WYjkXHwLDx3Ow4zVQ3TUsh9aylAT3YiqA7594WNVcV50kZMCOMjd/6zyQEvzaw6qaxP9Jiw6EmQ9kSTjgxXsN4vxhksAGI6Hn9fakF/vChBGPY2s1vfeJGBeiPncrf96ukUa54lvBfiOcg20NZEDK/Ikr8D+ok0uGWcDFyTSFHiPtn4ZOKvoAleLqK5tmswtXrWhlqlY93jvPOu63bw59Q8idQjCjhfN4I5//tG2xRIDEGwKWSwi0/IaVgfUmMiWxQj2dTY8mna0S8bLaeLoYk6Khzv6R1CqK/o7ntq9bQzz1Q0NW1V7UQXsxMJZXLk0Gj2PDh4H9OdNUa8btsJdPCN31WKRDi1V3SEFPsbI/iUdwNaa6bRQDVwMfkeebGquTlm30g5VQYiC9RDnDdRr0wGyQV6YCd25hW/9drLhxHfiDzqDSM2gjR05MXFKhyS87lL9JSXyA6Z/kf9gyQRtDVhmhOzp/sWsfq6CfwOlGfZGqbN1Nv/IMlw3dRV0Nx3HUFEyIwjkOlhioNXvZAasaG6Nx3Fryoba/gIIjvcqoMjBd4+766YEUS4ko7rXdRp3dYo0Bts1I06X8ErbZktegj/P8BbsFrjLpPSWW/BoS7jSK9Kgk66VdvReWKFkr9wKy1sP/xXfUNZpWgNj2BdJgA7Iwvh6QQuHUAAAA==" x="20" y="16" width="32" height="32" />
+  <text x="70" y="38" fill="#ffe14d" font-family="Consolas,monospace" font-size="24" font-weight="700" letter-spacing="2">MILKYFROG</text>
+  <text x="72" y="53" fill="#35e0ff" font-family="Consolas,monospace" font-size="10" letter-spacing="2">REMOTION WORKBENCH</text>
+  <rect x="786" y="20" width="70" height="24" fill="none" stroke="#35e0ff" stroke-width="2"/>
+  <text x="798" y="36" fill="#35e0ff" font-family="Consolas,monospace" font-size="12">渲染</text>
+  <rect x="866" y="20" width="70" height="24" fill="none" stroke="#ff4fa3" stroke-width="2"/>
+  <text x="878" y="36" fill="#ff4fa3" font-family="Consolas,monospace" font-size="12">导出</text>
+  <rect x="22" y="86" width="620" height="410" fill="#0d1424" stroke="#35e0ff" stroke-width="3"/>
+  <rect x="40" y="104" width="584" height="330" fill="#111b2e" stroke="#244062" stroke-width="1"/>
+  <circle cx="332" cy="268" r="92" fill="#35e0ff" opacity="0.10"/>
+  <circle cx="332" cy="268" r="62" fill="#35e0ff" opacity="0.20"/>
+  <text x="332" y="285" text-anchor="middle" fill="#35e0ff" font-family="Consolas,monospace" font-size="46" font-weight="700">HELLO</text>
+  <text x="332" y="368" text-anchor="middle" fill="#ff4fa3" font-family="Consolas,monospace" font-size="16" letter-spacing="4">MOTION / CODE / VIDEO</text>
+  <rect x="40" y="448" width="300" height="6" fill="#1b2740"/>
+  <rect x="40" y="448" width="180" height="6" fill="#35e0ff"/>
+  <circle cx="220" cy="451" r="7" fill="#ffe14d"/>
+  <text x="40" y="480" fill="#9fb3c8" font-family="Consolas,monospace" font-size="12">FRAME 075 / 150</text>
+  <rect x="664" y="86" width="274" height="410" fill="#0d1424" stroke="#ff4fa3" stroke-width="2"/>
+  <text x="682" y="114" fill="#ff4fa3" font-family="Consolas,monospace" font-size="14">◆ 智能体微调</text>
+  <rect x="682" y="130" width="238" height="118" fill="#111b2e" stroke="#334766"/>
+  <text x="694" y="152" fill="#6f89a8" font-family="Consolas,monospace" font-size="11">描述你想改的画面…</text>
+  <rect x="682" y="260" width="238" height="30" fill="#35e0ff"/>
+  <text x="756" y="280" text-anchor="middle" fill="#05060c" font-family="Consolas,monospace" font-size="12" font-weight="700">发送微调</text>
+  <text x="682" y="326" fill="#3dff88" font-family="Consolas,monospace" font-size="13">◆ 步骤审查</text>
+  <rect x="682" y="340" width="238" height="1" fill="#334766"/>
+  <text x="682" y="366" fill="#9fb3c8" font-family="Consolas,monospace" font-size="11">● 构建预览      0.8s</text>
+  <text x="682" y="390" fill="#9fb3c8" font-family="Consolas,monospace" font-size="11">● 渲染单帧      2.1s</text>
+  <text x="682" y="414" fill="#9fb3c8" font-family="Consolas,monospace" font-size="11">● 导出成片      13s</text>
+  <text x="682" y="462" fill="#ffe14d" font-family="Consolas,monospace" font-size="11">READY ▮</text>
+  <rect x="0" y="520" width="960" height="20" fill="#05060c"/>
+  <text x="20" y="534" fill="#35506f" font-family="Consolas,monospace" font-size="10">MILKYFROG-REMOTION · DSH PLUGIN</text>
+</svg>
