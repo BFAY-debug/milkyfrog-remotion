@@ -49,17 +49,20 @@ You need a working DeepSeek Harness installation (Web or Desktop). Pick one of t
 ### Option 1: install from the DSH UI (recommended)
 
 1. Open **Plugins → Add plugin → install a third-party plugin**.
-2. Enter the GitHub repository `https://github.com/BFAY-debug/milkyfrog-remotion` (or the plugin folder path for local development).
+2. Enter the package name `milkyfrog-remotion` (published on npm), or the GitHub repository `https://github.com/BFAY-debug/milkyfrog-remotion` (or the plugin folder path for local development).
 3. Enable the plugin, refresh the page and click **MilkyFrog** at the top of any conversation.
 
 ### Option 2: install with the dsh CLI
 
 ```bash
-# Web or any other profile
+# From the configured npm registry, by package name (simplest)
+dsh plugin --profile web add milkyfrog-remotion
+
+# Straight from the GitHub repository (tracks the latest commit on the default branch)
 dsh plugin --profile web add github:BFAY-debug/milkyfrog-remotion
 
 # Desktop: fully quit DSH first, then use the CLI bundled with the app
-dsh plugin --profile desktop add github:BFAY-debug/milkyfrog-remotion
+dsh plugin --profile desktop add milkyfrog-remotion
 ```
 
 Or install the tarball attached to a GitHub Release:
@@ -68,7 +71,7 @@ Or install the tarball attached to a GitHub Release:
 dsh plugin --profile web add https://github.com/BFAY-debug/milkyfrog-remotion/releases/download/v0.1.0/milkyfrog-remotion-0.1.0.tgz
 ```
 
-GitHub URLs and `.tgz` links bypass the npm registry, so the machine must reach GitHub directly. Without a tag the spec tracks the latest commit on the default branch; to upgrade, run `dsh plugin --profile <profile> update milkyfrog-remotion`; to uninstall, run `dsh plugin --profile <profile> remove milkyfrog-remotion`.
+Installing by package name uses the npm registry configured on the machine; mirrors such as npmmirror usually pick up a new version within minutes to a few hours. Until a mirror has synced, use the GitHub URL or the `.tgz` link instead (both need direct access to GitHub). To upgrade, run `dsh plugin --profile <profile> update milkyfrog-remotion`; to uninstall, run `dsh plugin --profile <profile> remove milkyfrog-remotion`.
 
 ### Option 3: let the agent install it
 

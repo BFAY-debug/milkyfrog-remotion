@@ -1,0 +1,43 @@
+name: Publish to npm
+
+# Runs after the Release workflow has published a GitHub Release.
+# Uses npm trusted publishing (OIDC): no token secret is needed, but the
+# trusted publisher must be configured once on npmjs.com:
+#   package → Settings → Publishing access → GitHub Actions
+#   owner BFAY-debug, repository milkyfrog-remotion, workflow file publish.yml
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          registry-url: 'https://registry.npmjs.org/'
+
+      - name: Release tag matches package.json version
+        run: test "${GITHUB_EVENT_RELEASE_TAG_NAME}" = "v$(node -p "require('./package.json').version")"
+
+      - name: Install dev dependencies
+        run: npm install --no-audit --no-fund
+
+      - name: Syntax check
+        run: npm run check
+
+      - name: Manifest and parser tests
+        run: npm test
+
+      - name: Publish
+        run: npm publish --provenance

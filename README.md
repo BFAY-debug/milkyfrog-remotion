@@ -50,17 +50,20 @@ Agent 会写 Remotion 代码，但你看不见它改成了什么样，也没法�
 ### 方式一：在 DSH 界面里安装（推荐）
 
 1. 打开 **Plugins → Add plugin / 添加插件 → 安装第三方插件**。
-2. 填入 GitHub 仓库地址 `https://github.com/BFAY-debug/milkyfrog-remotion`（本地开发时填插件目录路径）。
+2. 填入包名 `milkyfrog-remotion`（已发布到 npm），或 GitHub 仓库地址 `https://github.com/BFAY-debug/milkyfrog-remotion`（本地开发时填插件目录路径）。
 3. 安装后启用，刷新页面，在任意对话顶部点击「MilkyFrog」。
 
 ### 方式二：用 dsh CLI 安装
 
 ```bash
-# Web 版或其他 profile
+# 从 npm 安装源按包名安装（最简单）
+dsh plugin --profile web add milkyfrog-remotion
+
+# 直接从 GitHub 仓库安装（跟踪默认分支最新代码）
 dsh plugin --profile web add github:BFAY-debug/milkyfrog-remotion
 
 # 桌面版：先完全退出 DSH，再用应用自带的 CLI
-dsh plugin --profile desktop add github:BFAY-debug/milkyfrog-remotion
+dsh plugin --profile desktop add milkyfrog-remotion
 ```
 
 也可以安装 GitHub Release 里的打包产物：
@@ -69,7 +72,7 @@ dsh plugin --profile desktop add github:BFAY-debug/milkyfrog-remotion
 dsh plugin --profile web add https://github.com/BFAY-debug/milkyfrog-remotion/releases/download/v0.1.0/milkyfrog-remotion-0.1.0.tgz
 ```
 
-GitHub 地址与 `.tgz` 直链不经过 npm 安装源，需要本机能直接访问 GitHub。不带 tag 的写法装的是默认分支的最新代码；升级用 `dsh plugin --profile <profile> update milkyfrog-remotion`，卸载用 `dsh plugin --profile <profile> remove milkyfrog-remotion`。
+按包名安装走本机配置的 npm 安装源，国内镜像（npmmirror）同步新版本通常需要几分钟到几小时，没同步前请改用 GitHub 地址或 `.tgz` 直链（这两者需要本机能直接访问 GitHub）。升级用 `dsh plugin --profile <profile> update milkyfrog-remotion`，卸载用 `dsh plugin --profile <profile> remove milkyfrog-remotion`。
 
 ### 方式三：让 Agent 帮你安装
 
