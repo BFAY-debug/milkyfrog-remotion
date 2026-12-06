@@ -2,7 +2,7 @@
   "name": "milkyfrog-remotion",
   "displayName": "MilkyFrog-Remotion",
   "productName": "MilkyFrog-Remotion",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "MilkyFrog-Remotion — a code-driven Remotion video workbench for DeepSeek Harness.",
   "type": "module",
   "license": "MIT",
@@ -21,7 +21,9 @@
     "plugin",
     "remotion",
     "video",
-    "react"
+    "react",
+    "audio",
+    "threejs"
   ],
   "exports": {
     ".": "./index.js",
@@ -33,6 +35,8 @@
   "files": [
     "index.js",
     "client.js",
+    "templates.mjs",
+    "templates",
     "cordis.patch.yml",
     "locale/*.json",
     "docs",
@@ -48,10 +52,11 @@
     "LICENSE"
   ],
   "scripts": {
-    "check": "node --check index.js && node --check client.js",
-    "test": "node tests/manifest.test.mjs && node tests/sequence-parser.test.mjs",
+    "check": "node --check index.js && node --check client.js && node --check templates.mjs",
+    "test": "node tests/manifest.test.mjs && node tests/sequence-parser.test.mjs && node tests/audio.test.mjs",
     "test:manifest": "node tests/manifest.test.mjs",
     "test:parser": "node tests/sequence-parser.test.mjs",
+    "test:audio": "node tests/audio.test.mjs",
     "test:clean-profile": "node tests/clean-profile.test.mjs"
   },
   "engines": {

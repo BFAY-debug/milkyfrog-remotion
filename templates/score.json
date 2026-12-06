@@ -1,0 +1,13 @@
+{
+  "bpm": 120,
+  "bars": 4,
+  "beatsPerBar": 4,
+  "progression": ["Am", "F", "C", "G"],
+  "arp": ["root", "5th", "octave", "3rd", "octave", "5th", "3rd", "5th"],
+  "parts": { "pad": true, "bass": true, "arp": true },
+  "drums": {
+    "kick": [1, 0, 0, 0, 1, 0, 0, 0],
+    "snare": [0, 0, 1, 0, 0, 0, 1, 0],
+    "hat": [1, 1, 1, 1, 1, 1, 1, 1]
+  }
+}

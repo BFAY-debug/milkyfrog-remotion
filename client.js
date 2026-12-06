@@ -431,6 +431,10 @@ window.__ModuleLoader__.load({
       '复制诊断信息': 'Copy diagnostics',
       '复制失败': 'Copy failed',
       '已用时': 'Elapsed',
+      '三维场景': '3D Scene',
+      '代码合成配乐并卡点': 'Synthesize a score and cut on the beat',
+      '请用 scripts/make-audio.mjs 合成一段配乐（BPM 由你根据画面节奏决定），让标题动画和转场都落在拍点上，并让画面随节拍轻微起伏。': 'Use scripts/make-audio.mjs to synthesize a music bed (pick the BPM from the pacing of the visuals), put the title animation and transitions on the beat, and make the picture pulse gently with it.',
+      '由 scripts/make-audio.mjs 合成的配乐，修改 src/score.json 后会自动重新生成': 'Score synthesized by scripts/make-audio.mjs. Edit src/score.json and it is regenerated automatically.',
       '正在安装依赖 {clock}': 'Installing dependencies {clock}',
       '正在安装依赖（npm install）': 'Installing dependencies (npm install)',
       '正在预下载渲染用浏览器（约 130 MB，仅此一次）': 'Downloading the render browser (~130 MB, one-time)',
@@ -484,7 +488,8 @@ window.__ModuleLoader__.load({
       '场景序号不合法': 'Invalid scene index',
       '场景标签解析失败': 'Could not locate the scene tag',
       '场景不存在': 'Scene not found',
-      '深色背景 + 霓虹光晕，适合开场标题、章节页。': 'Dark background with neon glow — opening titles and chapter cards.',
+      '深色背景 + 霓虹光晕，标题随代码合成的配乐卡点跳动。': 'Dark background with neon glow — the title pulses to a code-synthesized beat.',
+      'Three.js 光柱阵列随配乐起伏，镜头环绕，适合科技感片头。': 'A Three.js pillar field that swells with the music and an orbiting camera — tech openers.',
       '高饱和竖版构图，适合短视频、朋友圈、小红书。': 'Saturated vertical layout for short videos and social posts.',
       '黑金极简风格，适合新品预告、产品展示。': 'Black-and-gold minimalism for product teasers and showcases.',
     };
@@ -633,6 +638,7 @@ window.__ModuleLoader__.load({
       {
         id: 'sound', title: '声音与转场', color: '#a78bfa',
         items: [
+          { label: '代码合成配乐并卡点', text: '请用 scripts/make-audio.mjs 合成一段配乐（BPM 由你根据画面节奏决定），让标题动画和转场都落在拍点上，并让画面随节拍轻微起伏。' },
           { label: '加轻快背景乐', featured: true, text: '请给视频加一段轻快的背景音乐，音量控制在人声的 30%–40%，开头 0.5 秒淡入，结尾 1 秒淡出。' },
           { label: '加点击音效', text: '请在文字出现和画面切换处加轻微的点击/弹出音效，不要每个元素都加，保持克制。' },
           { label: '淡入淡出', text: '请使用淡入淡出或轻微推拉转场，每个转场 0.3–0.5 秒，整支视频只使用一种主要转场方式。' },
@@ -807,6 +813,7 @@ window.__ModuleLoader__.load({
   transition: all .12s ease;
 }
 .rms-chip:hover { color: var(--rms-ink); border-color: var(--rms-chip-color, #38406b); }
+.rms-audio { font: 500 11px/1 var(--rms-mono, monospace); color: var(--rms-cyan, #4be1ff); border: 1px solid #2a3352; border-radius: 999px; padding: 5px 10px; white-space: nowrap; }
 .rms-chip-active { color: #061018; background: var(--rms-chip-color, var(--rms-cyan)); border-color: var(--rms-chip-color, var(--rms-cyan)); }
 .rms-chip-active:hover { color: #061018; }
 .rms-chip small { opacity: .62; font-weight: 500; margin-left: 5px; font-size: 10px; }
@@ -1507,6 +1514,8 @@ window.__ModuleLoader__.load({
       const depsReady = deps === null || deps.ready;
       const installing = deps !== null && deps.install.status === 'running';
       const installFailed = deps !== null && deps.install.status === 'failed';
+      // Procedural score (scripts/make-audio.mjs) the host keeps in sync with src/score.json.
+      const audio = studio === null || studio.audio === undefined ? null : studio.audio;
       const installDependencies = async () => {
         try {
           await postJson('/project/install', { sessionId, projectDir }, { timeoutMs: 30000 });
@@ -2072,6 +2081,9 @@ window.__ModuleLoader__.load({
             statusText,
           ),
           h('div', { className: 'rms-phase', style: { '--rms-phase-color': phaseInfo.color } }, h('i'), t(phaseInfo.label)),
+          audio !== null
+            ? h('div', { className: 'rms-audio', title: t('由 scripts/make-audio.mjs 合成的配乐，修改 src/score.json 后会自动重新生成') }, '♪ ', `${audio.bpm} BPM · ${Number(audio.seconds).toFixed(1)}s`)
+            : null,
           compositions.length > 0 ? h('select', {
             className: 'rms-select',
             title: t('切换合成'),

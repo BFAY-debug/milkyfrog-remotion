@@ -25,6 +25,7 @@ import { fileURLToPath } from 'node:url'
 import { defineTool } from '@deepseek-ai/dsh-tools'
 import { createUserMessage } from '@deepseek-ai/dsh-llm'
 import { BUNDLED_SKILL_RANK } from '@deepseek-ai/dsh-skill'
+import { TEMPLATES } from './templates.mjs'
 
 /** Cordis function-plugin name. */
 export const name = 'milkyfrog-remotion'
@@ -46,6 +47,8 @@ const MAX_OUTPUT_FILES = 30
 const INSTALL_TIMEOUT_MS = 20 * 60 * 1000
 /** `remotion browser ensure` downloads the headless Chrome (~130 MB) once per machine. */
 const BROWSER_WARMUP_TIMEOUT_MS = 10 * 60 * 1000
+/** Procedural score synthesis (scripts/make-audio.mjs) takes well under a second; slow disks get a margin. */
+const SCORE_TIMEOUT_MS = 30 * 1000
 const ROOT_CONFIG_FILES = ['package.json', 'tsconfig.json', 'remotion.config.ts', 'remotion.config.js', 'remotion.config.mjs', 'remotion.config.cjs']
 const PROMPTS_DIR = fileURLToPath(new URL('./prompts/', import.meta.url))
 const DSH_HOME_DIR = process.env.DSH_HOME || join(homedir(), '.dsh')
@@ -56,68 +59,10 @@ const DATA_SCHEMA_VERSION = 1
 const MAX_PROMPT_BYTES = 512 * 1024
 const MAX_ASSET_BYTES = 20 * 1024 * 1024
 
-/** Build a runnable Remotion starter project from a small, self-contained template. */
-function buildTemplateFiles(template) {
-  const safe = (value) => JSON.stringify(value)
-  const scene = `import React from 'react';
-import { AbsoluteFill, Easing, interpolate, Sequence, spring, useCurrentFrame, useVideoConfig } from 'remotion';
-
-export const Scene: React.FC = () => {
-  const frame = useCurrentFrame();
-  const { fps, width, height, durationInFrames } = useVideoConfig();
-  const portrait = height > width;
-  const enter = spring({ frame, fps, config: { damping: 16, stiffness: 120 } });
-  const lift = interpolate(enter, [0, 1], [42, 0]);
-  const fade = interpolate(frame, [0, 14], [0, 1], { extrapolateRight: 'clamp' });
-  const exit = interpolate(frame, [durationInFrames - 20, durationInFrames], [1, 0], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
-  const glow = interpolate(frame, [0, durationInFrames], [0.4, 1], { easing: Easing.inOut(Easing.quad) });
-  return (
-    <AbsoluteFill style={{ backgroundColor: ${safe(template.bg)}, color: '#ffffff', fontFamily: 'Arial, sans-serif', overflow: 'hidden' }}>
-      <AbsoluteFill style={{ background: \`radial-gradient(circle at 28% 20%, ${template.accent}55, transparent 42%), radial-gradient(circle at 78% 76%, ${template.accent2}44, transparent 46%)\`, opacity: glow }} />
-      <Sequence from={0} durationInFrames={${Math.max(30, Math.round(template.durationInFrames * 0.55))}} name="标题">
-        <div style={{ position: 'absolute', left: '8%', right: '8%', top: portrait ? '30%' : '28%', transform: \`translateY(\${lift}px)\`, opacity: fade * exit, display: 'flex', flexDirection: 'column', gap: portrait ? 34 : 24 }}>
-          <div style={{ width: portrait ? 110 : 86, height: 8, backgroundColor: ${safe(template.accent)}, borderRadius: 8 }} />
-          <div style={{ fontSize: portrait ? Math.round(width * 0.12) : Math.round(width * 0.075), lineHeight: 1.02, fontWeight: 800, letterSpacing: '-0.04em', whiteSpace: 'pre-wrap', textShadow: \`0 0 38px ${template.accent}66\` }}>{${safe(template.title)}}</div>
-        </div>
-      </Sequence>
-      <Sequence from={${Math.max(12, Math.round(template.durationInFrames * 0.4))}} durationInFrames={${Math.max(20, Math.round(template.durationInFrames * 0.6))}} name="副标题">
-        <div style={{ position: 'absolute', left: '8%', right: '8%', top: portrait ? '48%' : '46%', fontSize: portrait ? 34 : 28, lineHeight: 1.4, color: '#cdd6f4', maxWidth: portrait ? '92%' : '72%', opacity: fade }}>{${safe(template.subtitle)}}</div>
-      </Sequence>
-      <div style={{ position: 'absolute', left: '8%', right: '8%', bottom: '8%', display: 'flex', justifyContent: 'space-between', color: ${safe(template.accent)}, fontSize: 16, letterSpacing: '0.2em', opacity: 0.8 }}>
-        <span>REMOTION · CODE VIDEO</span><span>{String(Math.round(durationInFrames / fps)).padStart(2, '0')}s</span>
-      </div>
-    </AbsoluteFill>
-  );
-};
-`
-  return {
-    'package.json': JSON.stringify({
-      name: template.id,
-      version: '1.0.0',
-      private: true,
-      scripts: { start: 'remotion studio', build: 'remotion render src/index.ts ' + template.id + ' out/video.mp4' },
-      dependencies: {
-        '@remotion/cli': '4.0.548', '@remotion/google-fonts': '4.0.548', '@remotion/layout-utils': '4.0.548',
-        '@remotion/media': '4.0.548', '@remotion/transitions': '4.0.548',
-        react: '18.3.1', 'react-dom': '18.3.1', remotion: '4.0.548',
-      },
-      devDependencies: { '@types/react': '18.3.3', typescript: '5.5.4' },
-    }, null, 2),
-    'tsconfig.json': JSON.stringify({
-      compilerOptions: { target: 'ES2020', module: 'ESNext', moduleResolution: 'Bundler', jsx: 'react-jsx', strict: true, skipLibCheck: true, esModuleInterop: true },
-      include: ['src'],
-    }, null, 2),
-    'src/index.ts': `import { registerRoot } from 'remotion';\nimport { RemotionRoot } from './Root';\nregisterRoot(RemotionRoot);\n`,
-    'src/Root.tsx': `import React from 'react';\nimport { Composition } from 'remotion';\nimport { Scene } from './Scene';\nexport const RemotionRoot: React.FC = () => (\n  <Composition id=${safe(template.id)} component={Scene} durationInFrames={${template.durationInFrames}} fps={30} width={${template.width}} height={${template.height}} />\n);\n`,
-    'src/Scene.tsx': scene,
-  }
-}
-
-const TEMPLATES = [
-  { id: 'pulse-title', title: '脉冲标题', description: '深色背景 + 霓虹光晕，适合开场标题、章节页。', width: 1920, height: 1080, durationInFrames: 150, bg: '#070b14', accent: '#35e0ff', accent2: '#ff4fa3', text: 'PULSE\n脉冲标题', subtitle: '用代码生成的第一个画面' },
-  { id: 'social-pop', title: '竖版社交卡片', description: '高饱和竖版构图，适合短视频、朋友圈、小红书。', width: 1080, height: 1920, durationInFrames: 180, bg: '#1a0b2e', accent: '#ffe14d', accent2: '#ff4fa3', text: '今天也要\n闪闪发光', subtitle: '竖版社交卡片 · 1080×1920' },
-  { id: 'product-reveal', title: '产品发布', description: '黑金极简风格，适合新品预告、产品展示。', width: 1920, height: 1080, durationInFrames: 180, bg: '#0b0b0b', accent: '#d8b45a', accent2: '#ffffff', text: 'PRODUCT\n新品发布', subtitle: '极简产品预告 · 1920×1080' },
-].map((item) => ({ ...item, files: buildTemplateFiles(item) }))
+/**
+ * Project templates live in templates.mjs (+ templates/) so the scene sources are real files.
+ * Each entry: { id, scene, title, description, width, height, durationInFrames, bg, accent, accent2, text, subtitle, files }.
+ */
 
 /** ContentBlock[] projection helper. */
 function textRender(fn) {
@@ -261,6 +206,8 @@ function createStudio(ctx) {
         // Dependency install job (`npm install` + optional browser warm-up).
         // One job per desk; it holds the project lease while running.
         install: { status: 'idle', phase: '', startedAt: 0, finishedAt: 0, exitCode: null, error: '', projectDir: '', cancel: null },
+        /** Summary of the last procedurally generated score (bpm/beats/seconds); null when the project has none. */
+        audio: null,
         logs: [],
         error: null,
         agentRequestAt: 0,
@@ -351,6 +298,7 @@ function createStudio(ctx) {
     desk.busy = null
     desk.agentRequestAt = 0
     desk.agentRequestText = ''
+    desk.audio = null
     desk.preview.status = 'idle'
     desk.preview.progress = 0
     desk.preview.version = 0
@@ -465,6 +413,78 @@ function createStudio(ctx) {
   const REMOTION_CLI_RELATIVE = join('node_modules', '@remotion', 'cli', 'remotion-cli.js')
 
   const depsReady = (root) => existsSync(join(root, REMOTION_CLI_RELATIVE))
+
+  // Path keys use forward slashes: they double as keys into the template file map.
+  const SCORE_SCRIPT = 'scripts/make-audio.mjs'
+  const SCORE_FILE = 'src/score.json'
+  const SCORE_AUDIO = 'public/bgm.wav'
+
+  const mtimeOf = async (file) => {
+    try {
+      return (await stat(file)).mtimeMs
+    } catch {
+      return 0
+    }
+  }
+
+  /**
+   * Projects created from the audio / 3D templates carry scripts/make-audio.mjs,
+   * a zero-dependency synthesizer that turns src/score.json into public/bgm.wav.
+   * The agent edits the score; this regenerates the wav whenever the score or the
+   * script is newer than the output, so what the preview plays always matches the
+   * code. A failure is logged but never blocks the preview: the composition falls
+   * back to silence when bgm.wav is missing (getStaticFiles guard in the scene).
+   */
+  const syncScoreAudio = async (desk, root) => {
+    const script = join(root, SCORE_SCRIPT)
+    if (!existsSync(script) || !existsSync(join(root, SCORE_FILE))) return null
+    const output = join(root, SCORE_AUDIO)
+    const [scriptTime, scoreTime, audioTime] = await Promise.all([mtimeOf(script), mtimeOf(join(root, SCORE_FILE)), mtimeOf(output)])
+    if (audioTime >= scriptTime && audioTime >= scoreTime) return desk.audio ?? null
+    const { file, env } = nodeLaunch()
+    const result = await new Promise((resolve) => {
+      const child = spawn(file, [script], {
+        cwd: root,
+        env: { ...process.env, ...env },
+        windowsHide: true,
+        stdio: ['ignore', 'pipe', 'pipe'],
+      })
+      let stdout = ''
+      let stderr = ''
+      let settled = false
+      const finish = (value) => {
+        if (settled) return
+        settled = true
+        clearTimeout(timer)
+        resolve(value)
+      }
+      const timer = setTimeout(() => {
+        killTree(child)
+        finish({ code: null, stdout, stderr: stderr + '\nmake-audio timed out' })
+      }, SCORE_TIMEOUT_MS)
+      child.stdout.setEncoding('utf8')
+      child.stdout.on('data', (chunk) => { stdout = (stdout + chunk).slice(-16384) })
+      child.stderr.setEncoding('utf8')
+      child.stderr.on('data', (chunk) => { stderr = (stderr + chunk).slice(-4096) })
+      child.on('error', (error) => finish({ code: null, stdout, stderr: stderr + '\n' + String(error?.message ?? error) }))
+      child.on('close', (code) => finish({ code, stdout, stderr }))
+    })
+    const detail = (result.stderr || result.stdout || '').trim().split('\n').pop()
+    if (result.code !== 0) {
+      log(desk, `✖ 配乐脚本运行失败：${detail === '' ? `退出码 ${result.code}` : detail}`)
+      return desk.audio ?? null
+    }
+    let info = {}
+    try {
+      info = JSON.parse(result.stdout.trim().split('\n').pop() ?? '{}')
+    } catch { /* the script printed no summary; the wav is still usable */ }
+    desk.audio = { bpm: Number(info.bpm) || 0, beats: Number(info.beats) || 0, seconds: Number(info.seconds) || 0, generatedAt: Date.now() }
+    touch(desk)
+    log(desk, desk.audio.seconds > 0
+      ? `◆ 配乐已重新生成 ${desk.audio.seconds.toFixed(1)}s · ${desk.audio.bpm} BPM`
+      : '◆ 配乐已重新生成')
+    return desk.audio
+  }
 
   const checkProject = async (projectDir) => {
     if (typeof projectDir !== 'string' || projectDir.trim() === '') throw new Error('projectDir is required')
@@ -671,7 +691,7 @@ function createStudio(ctx) {
           await walk(full, prefix + entry.name + '/')
           continue
         }
-        if (!/\.(?:tsx?|jsx?|css|json|mdx?|png|jpe?g|gif|svg|webp|woff2?|ttf|otf|mp3|wav|m4a|mp4|webm)$/iu.test(entry.name)) continue
+        if (!/\.(?:tsx?|jsx?|mjs|cjs|css|json|mdx?|png|jpe?g|gif|svg|webp|woff2?|ttf|otf|mp3|wav|m4a|mp4|webm|sh|ps1|py)$/iu.test(entry.name)) continue
         try {
           const info = await stat(full)
           parts.push(`${prefix}${entry.name}:${info.mtimeMs}:${info.size}`)
@@ -682,6 +702,7 @@ function createStudio(ctx) {
     }
     await walk(entryDir, '')
     if (existsSync(join(root, 'public'))) await walk(join(root, 'public'), 'public/')
+    if (existsSync(join(root, 'scripts'))) await walk(join(root, 'scripts'), 'scripts/')
     for (const name of ROOT_CONFIG_FILES) {
       try {
         const info = await stat(join(root, name))
@@ -713,7 +734,7 @@ function createStudio(ctx) {
           await walk(full, prefix + entry.name + '/')
           continue
         }
-        if (!/\.(?:tsx?|jsx?|css|json|mdx?|html?|txt|svg)$/iu.test(entry.name)) continue
+        if (!/\.(?:tsx?|jsx?|mjs|cjs|css|json|mdx?|html?|txt|svg|sh|ps1|py)$/iu.test(entry.name)) continue
         try {
           const info = await stat(full)
           if (info.size > 512 * 1024) continue
@@ -725,6 +746,7 @@ function createStudio(ctx) {
     }
     await walk(entryDir, '')
     if (existsSync(join(root, 'public'))) await walk(join(root, 'public'), 'public/')
+    if (existsSync(join(root, 'scripts'))) await walk(join(root, 'scripts'), 'scripts/')
     for (const name of ROOT_CONFIG_FILES) {
       try {
         const info = await stat(join(root, name))
@@ -871,6 +893,9 @@ function createStudio(ctx) {
     try {
       ({ root } = await checkProject(desk.projectDir))
       entryPoint = normalizeEntryPoint(root, desk.entryPoint)
+      // Score first, stamp second: a regenerated bgm.wav must land in the stamp.
+      await syncScoreAudio(desk, root)
+      if (preview.epoch !== epoch) return preview
       stamp = await previewStampOf(root, entryPoint)
     } catch (error) {
       if (preview.epoch !== epoch) return preview
@@ -1146,6 +1171,8 @@ function createStudio(ctx) {
     log(desk, `▶ still ${compositionId} frame=${frame}`)
     const started = Date.now()
     try {
+      // A render must reflect the latest score, exactly like the live preview.
+      await syncScoreAudio(desk, root)
       await mkdir(outDir, { recursive: true })
       await pruneOutputs(outDir)
       await runCli(desk, [
@@ -1193,6 +1220,8 @@ function createStudio(ctx) {
     log(desk, `▶ render ${compositionId}`)
     const started = Date.now()
     try {
+      // A render must reflect the latest score, exactly like the live preview.
+      await syncScoreAudio(desk, root)
       await mkdir(outDir, { recursive: true })
       await pruneOutputs(outDir)
       await runCli(desk, [
@@ -1282,6 +1311,7 @@ function createStudio(ctx) {
           error: desk.install.error,
         },
       },
+      audio: desk.audio,
       logs: desk.logs.slice(-80),
       updatedAt: desk.updatedAt,
     }
@@ -1513,6 +1543,9 @@ function createStudio(ctx) {
     // junction looked faster but let project A's extra packages leak into B.
     // The panel starts `npm install` right after creation (POST /project/install).
     if (!depsReady(projectDir)) warnings.push('项目已创建，依赖尚未安装')
+    if (template.files[SCORE_SCRIPT] !== undefined && (await syncScoreAudio(desk, projectDir)) === null) {
+      warnings.push('配乐脚本运行失败，可在项目中手动运行 node scripts/make-audio.mjs')
+    }
     log(desk, `◆ 新建项目 ${name}（模板：${template.title}）`)
     touch(desk)
     return { projectDir, templateId: template.id, files: [...Object.keys(template.files), 'milkyfrog.project.json'], warnings, needsInstall: !depsReady(projectDir) }

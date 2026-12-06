@@ -25,14 +25,16 @@ const frontmatter = (relative) => {
 const pkg = JSON.parse(read('package.json'));
 assert.equal(pkg.name, 'milkyfrog-remotion');
 assert.equal(pkg.productName, 'MilkyFrog-Remotion');
-assert.equal(pkg.version, '0.1.0');
+assert.equal(pkg.version, '0.1.1');
 assert.notEqual(pkg.private, true, 'package must be publishable');
 assert.equal(pkg.license, 'MIT');
 assert.ok(pkg.description && pkg.description.length > 20, 'description is too short');
 assert.ok(Array.isArray(pkg.files) && pkg.files.includes('docs'), 'files must include docs');
 assert.ok(pkg.files.includes('skills'), 'files must include skills');
-assert.ok(pkg.scripts && pkg.scripts.test === 'node tests/manifest.test.mjs && node tests/sequence-parser.test.mjs');
+assert.ok(pkg.files.includes('templates') && pkg.files.includes('templates.mjs'), 'files must include the project templates');
+assert.ok(pkg.scripts && pkg.scripts.test === 'node tests/manifest.test.mjs && node tests/sequence-parser.test.mjs && node tests/audio.test.mjs');
 assert.ok(pkg.scripts['test:parser'] === 'node tests/sequence-parser.test.mjs');
+assert.ok(pkg.scripts['test:audio'] === 'node tests/audio.test.mjs');
 assert.ok(pkg.devDependencies && typeof pkg.devDependencies.typescript === 'string', 'typescript devDependency is required by the parser test');
 assert.ok(pkg.engines && pkg.engines.dsh, 'engines.dsh is required');
 
@@ -50,9 +52,18 @@ const required = [
   'docs/ARCHITECTURE.md',
   'docs/EXTENSIBILITY.md',
   'skills/dsh-remotion-workbench.md',
+  'skills/procedural-audio.md',
+  'templates.mjs',
+  'templates/make-audio.mjs',
+  'templates/beats.ts',
+  'templates/score.json',
+  'templates/scene-default.tsx',
+  'templates/scene-beat.tsx',
+  'templates/scene-three.tsx',
   'skills/remotion-best-practices/SKILL.md',
   'skills/remotion-best-practices/NOTICE.md',
-  'tests/sequence-parser.test.mjs'
+  'tests/sequence-parser.test.mjs',
+  'tests/audio.test.mjs'
 ];
 for (const file of required) requireFile(file);
 

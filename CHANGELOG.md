@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.1.1 — 2026-12-06
+
+**程序化音频与卡点**
+
+- 内置零依赖合成器 `templates/make-audio.mjs`：鼓组、拨弦（Karplus-Strong）、铺底、贝斯、riser / whoosh / impact，乐谱用 `src/score.json` 描述（BPM、小节、和弦进行、琶音、鼓型），输出 16-bit 立体声 WAV，总线压缩 + 归一化。
+- 「脉冲标题」模板改为随配乐卡点：标题每拍回弹、光晕与强调条随小节推进，时长对齐整小节（120 BPM、30 fps 时每拍 15 帧）；`src/beats.ts` 与合成脚本共用同一份乐谱，换 BPM 只改一处。
+- Host 自动同步：编译实时预览前、出帧 / 出片前、模板建工程后，只要 `scripts/make-audio.mjs` 或 `src/score.json` 比 `public/bgm.wav` 新就重新运行脚本；面板顶栏显示 BPM 与时长，日志记录重新生成结果。
+- 新增「三维场景」模板：Three.js 光柱阵列随节拍起伏、镜头环绕，同样自带程序化配乐（`@remotion/three` + `@react-three/fiber` 8.x，React 18.3.1）。
+- 新增技能 `procedural-audio`：乐谱字段、卡点写法、合成 API 与常见配方；工作台技能与「转场与音频」提示词改为「没有音频素材先用代码合成」；常用指令新增「代码合成配乐并卡点」。
+
+**内部**
+
+- 项目模板从 `index.js` 的内联字符串迁到 `templates.mjs` + `templates/`（场景源码是真实文件，可直接编辑）。
+- 新增 `tests/audio.test.mjs`（WAV 头、节拍对齐、乐谱校验、模板完整性），`npm run check` 同时检查 `templates.mjs`。
+
 ## 0.1.0 — 2026-12-03
 
 首个公开发布版，品牌名与包名统一为 **MilkyFrog-Remotion**（bundle id `milkyfrog-remotion`）。

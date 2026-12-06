@@ -10,7 +10,9 @@
 | browser | `client.js` | 往 `conversation.view` 环注册「MilkyFrog」标签；全屏工作台：沙箱 iframe 实时播放、帧滑杆、画幅预设、工程识别、项目选择/最近项目、渲染队列、合成切换、快捷键、错误诊断、自然语言微调、步骤审查日志；界面文案中英双语（`t()` 翻译面板自身文案，`tHost()` 映射 Host 侧中文提示，语言跟随 DSH locale 服务）。 |
 | skill | `skills/dsh-remotion-workbench.md` | 教会 agent 作为视频工程师工作：改代码→实时预览自动重建→单帧确认→成片导出。 |
 | skill | `skills/remotion-best-practices/` | Remotion 写法规则（整理自官方 remotion-dev/skills，45 篇，`NOTICE.md` 记录来源）；只管「代码怎么写」，流程以工作台技能为准。 |
+| skill | `skills/procedural-audio.md` | 用代码合成配乐与音效、画面卡点：`score.json` 字段、合成 API、`src/beats.ts` 换算。 |
 | prompt | `prompts/01-07*.md` | 内置提示词预设（只读）；用户导入的提示词保存在 DSH 用户目录 `milkyfrog-remotion/prompts/`。 |
+| template | `templates.mjs` + `templates/` | 内置项目模板（脉冲标题 / 竖版社交卡片 / 产品发布 / 三维场景）：场景源码是真实文件，建工程时按模板参数填充；带配乐的模板附带 `scripts/make-audio.mjs`、`src/score.json`、`src/beats.ts`。 |
 | locale | `locale/en.json`、`locale/zh.json` | 插件元数据（标题/描述/详情文件）。 |
 | test | `tests/manifest.test.mjs`、`tests/sequence-parser.test.mjs`、`tests/clean-profile.test.mjs` | 发布清单、场景大纲解析器、干净 profile 安装验证。 |
 | doc | `docs/` | 架构（本文件）、扩展点 `EXTENSIBILITY.md`、项目说明 `PROJECT-INTRODUCTION.md`、插件详情页 `DETAIL.zh.md` / `DETAIL.en.md`、详情图 `preview.svg`。 |
@@ -57,7 +59,7 @@
 | POST | `/api/milkyfrog-remotion/prompts/import` | `{filename, content}`，把本地 `.md` / `.txt` 提示词永久写入用户数据目录。 |
 | POST | `/api/milkyfrog-remotion/prompts/delete` | `{id}`，删除用户提示词；内置预设只读。 |
 | GET | `/api/milkyfrog-remotion/browse?path=` | 返回目录列表（默认用户主目录），供「选择项目目录」弹窗浏览文件夹；只列目录，不读取文件内容。 |
-| GET | `/api/milkyfrog-remotion/templates` | 返回内置项目模板（脉冲标题 / 竖版社交卡片 / 产品发布）。 |
+| GET | `/api/milkyfrog-remotion/templates` | 返回内置项目模板（脉冲标题 / 竖版社交卡片 / 产品发布 / 三维场景）。 |
 | | POST | `/api/milkyfrog-remotion/project/create` | `{sessionId,parentDir,name,templateId,autoInstall}`，创建模板工程；`autoInstall !== false` 时紧接着在后台启动依赖安装（见下一条），否则直接编译预览。不再把别的项目的 `node_modules` 链接进来——每个项目独立安装，避免项目之间互相污染依赖。 |
 | | POST | `/api/milkyfrog-remotion/project/install` | `{sessionId,projectDir?,warmBrowser?,cancel?}`。启动后台安装任务：用 Electron-as-Node 直接运行本机 npm 的 `npm-cli.js install --ignore-scripts --no-audit --no-fund`（沿用用户 npm 配置，不经过 cmd shim），成功后可选执行 `remotion browser ensure` 预下载 Chrome Headless Shell（约 130 MB，否则首次渲染时下载），然后自动编译预览；`cancel: true` 结束任务（依赖已装完则只取消浏览器预下载）。同一项目同一时间只允许一个对话安装；返回 202 与 `install` 状态，进度通过 `/state` 的 `deps.install` 轮询。 |
 | GET | `/api/milkyfrog-remotion/history?sessionId=` | 返回 `out/studio` 下已渲染的图片/视频记录。 |
@@ -98,7 +100,7 @@
 
 ## 工作台体验：创作与审查
 
-- 项目模板中心：右栏「项目」页签可选择内置模板（脉冲标题 / 竖版社交卡片 / 产品发布）创建新工程；创建后在后台自动执行 `npm install`（沿用本机 npm 配置，`--ignore-scripts`），可选预下载渲染浏览器，装完自动编译预览。每个项目独立安装，不与其它项目共享 `node_modules`。
+- 项目模板中心：右栏「项目」页签可选择内置模板（脉冲标题 / 竖版社交卡片 / 产品发布 / 三维场景）创建新工程；创建后在后台自动执行 `npm install`（沿用本机 npm 配置，`--ignore-scripts`），可选预下载渲染浏览器，装完自动编译预览。每个项目独立安装，不与其它项目共享 `node_modules`。 脉冲标题与三维场景自带程序化配乐：编译预览、出帧、出片前，Host 发现 `scripts/make-audio.mjs` 或 `src/score.json` 比 `public/bgm.wav` 新，就用 Electron-as-Node 运行脚本重新生成（30 s 超时，失败只记日志、不阻断），`scripts/` 也在源码指纹与变更快照的遍历范围内。
 - 成片中心：审查页「渲染历史」列出 `out/studio` 的图片/视频，可下载或复用。
 - 素材库：素材页支持上传、预览、复制路径与删除项目 `public/` 下的素材，上传上限 20 MB。
 - 场景大纲 + 属性面板：自动解析组件文件中的 `<Sequence>`，显示场景列表与时间轴；属性面板可修改 Composition 宽高/帧率/总帧数。

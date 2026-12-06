@@ -19,11 +19,12 @@ Agent 会写 Remotion 代码，但你看不见它改成了什么样，也没法�
 - **对话内工作台**：在对话主区域以「MilkyFrog」标签页打开，打开时占满整列；Agent 负责编写和修改 composition 代码，工作台负责看效果、做微调、出成片。
 - **实时预览**：Host 用项目自带的 `@remotion/bundler` 编译，浏览器内播放、暂停、逐帧 seek；改完代码自动重建。
 - **单帧与成片**：`remotion_render_frame` 几秒出一张图检查构图，`remotion_render_video` 导出成片；Agent 工具与面板按钮共用同一套渲染逻辑。
-- **项目与模板**：选择项目目录、最近项目、模板中心（脉冲标题 / 竖版社交卡片 / 产品发布），一键生成可运行的 Remotion 工程，并在后台自动安装依赖（`npm install`）和预下载渲染浏览器，装完直接出预览。
+- **项目与模板**：选择项目目录、最近项目、模板中心（脉冲标题 / 竖版社交卡片 / 产品发布 / 三维场景），一键生成可运行的 Remotion 工程，并在后台自动安装依赖（`npm install`）和预下载渲染浏览器，装完直接出预览。
 - **创作工具**：画幅比例与分辨率、Composition 切换、自然语言微调、提示词库（内置预设 + 我的提示词）。
 - **场景与素材**：场景大纲（`Sequence` / `Track` / `TransitionSeries`）、时间轴、关键帧时间编辑、素材上传 / 预览 / 删除。
 - **审查与回滚**：变更记录、行级 Diff、逐条回滚、渲染历史、导出确认。
 - **内置 Remotion 写法规则**：把官方最佳实践（动画、多场景、转场、字体、音视频、字幕、特效……）直接装进 Agent 的技能目录，写代码前自动参考。
+- **程序化配乐与卡点**：没有音频素材也能出声——零依赖的合成脚本按 `score.json` 生成配乐与音效，画面随拍点起伏；改完乐谱，预览自动重新生成。
 - **中英双语界面**：跟随 DSH 的语言设置自动切换，Host 侧提示与错误同步翻译。
 
 ## 设计原则
@@ -106,6 +107,7 @@ dsh plugin --profile web add https://github.com/BFAY-debug/milkyfrog-remotion/re
 | `remotion_render_video`   | 工具 | 渲染成片 MP4，需先在「审查」页签确认导出                                                    |
 | `dsh-remotion-workbench`  | 技能 | 工作流：改代码 → 实时预览 → 单帧确认 → 成片导出                                          |
 | `remotion-best-practices` | 技能 | Remotion 写法规则，整理自官方 [remotion-dev/skills](https://github.com/remotion-dev/skills) |
+| `procedural-audio` | 技能 | 用代码合成配乐与音效、让画面卡在拍点上的方法 |
 
 ### 快捷键（面板获得焦点时）
 

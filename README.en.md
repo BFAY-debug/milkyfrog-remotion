@@ -19,7 +19,8 @@ Agents can write Remotion code, but you cannot see what they changed or step in 
 - **A workbench inside the conversation**: opens as the **MilkyFrog** tab in the main conversation area and takes the full column; the agent writes and edits composition code while you review, fine-tune and export.
 - **Live preview**: the host bundles the project with its own `@remotion/bundler`; play, pause and seek frame by frame in the browser, rebuilt automatically after every code change.
 - **Stills and final video**: `remotion_render_frame` returns a PNG in seconds to check a composition, `remotion_render_video` exports the MP4; agent tools and panel buttons share one rendering pipeline.
-- **Projects and templates**: folder picker, recent projects and a template center (pulse title / vertical social card / product reveal) that creates a ready-to-run Remotion project in one click, then installs its dependencies (`npm install`) and pre-downloads the render browser in the background — the preview starts automatically once that finishes.
+- **Projects and templates**: folder picker, recent projects and a template center (pulse title / vertical social card / product reveal / 3D scene) that creates a ready-to-run Remotion project in one click, then installs its dependencies (`npm install`) and pre-downloads the render browser in the background — the preview starts automatically once that finishes.
+- **Procedural music and beat sync**: sound without audio assets — a zero-dependency script synthesizes a score and sound effects from `score.json`, the picture pulses on the beat, and editing the score regenerates the music on the next preview.
 - **Creative controls**: aspect-ratio and resolution presets, composition switcher, natural-language fine-tuning and a prompt library (built-in presets plus your own saved prompts).
 - **Scenes and assets**: scene outline (`Sequence` / `Track` / `TransitionSeries`), timeline, keyframe timing editor and asset upload / preview / delete.
 - **Review and rollback**: change history, line-level diff, per-change rollback, render history and export confirmation.
@@ -104,6 +105,7 @@ Please install the GitHub plugin https://github.com/BFAY-debug/milkyfrog-remotio
 | `remotion_render_video` | tool | Render the MP4; requires the export approval on the **Review** tab |
 | `dsh-remotion-workbench` | skill | The workflow: edit code → live preview → still check → final export |
 | `remotion-best-practices` | skill | Remotion markup rules, curated from the official [remotion-dev/skills](https://github.com/remotion-dev/skills) |
+| `procedural-audio` | skill | Synthesizing music and SFX in code and cutting the picture on the beat |
 
 ### Keyboard shortcuts (while the panel has focus)
 

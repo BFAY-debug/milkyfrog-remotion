@@ -39,7 +39,14 @@ Before writing or restructuring composition code, load the `remotion-best-practi
 - New project = the panel's template center or `createProject` (never `create-video`).
 - "Studio-editable", `Interactive.*`, and schema requirements in the official rules are optional here: the panel is not Studio and `Interactive.Div` renders as a plain `div`. Keep only what the panel parses — `from` / `durationInFrames` written on the JSX node and `interpolate()` inline in `style`.
 - Assets go to the project's `public/` and are referenced with `staticFile()`.
-- Templates ship Remotion 4.0.548 with `@remotion/media`, `@remotion/transitions`, `@remotion/google-fonts`, `@remotion/layout-utils`; add anything else with `npx remotion add <pkg>` inside the project so versions stay aligned.
+- Templates ship Remotion 4.0.548 with `@remotion/media`, `@remotion/transitions`, `@remotion/google-fonts`, `@remotion/layout-utils` (the `three-scene` template adds `@remotion/three`, `three`, `@react-three/fiber`); add anything else with `npx remotion add <pkg>` inside the project so versions stay aligned.
+
+## Audio and beat sync
+
+- When the user wants background music, sound effects, or "cut on the beat" and there is no audio asset, do not ask for a file first: load the `procedural-audio` skill (bundled with this plugin) and generate the sound in code.
+- `pulse-title` and `three-scene` projects already contain the kit: `scripts/make-audio.mjs` (zero-dependency synthesizer), `src/score.json` (the score), `src/beats.ts` (beat → frame math). The Host re-runs the script automatically before a preview build, before a still/video render, and after project creation whenever the script or the score is newer than `public/bgm.wav` — so edit `src/score.json`, save, and the live preview picks up the new music (the top bar shows `♪ BPM · length`).
+- In a project without the kit, copy those three files from the template before writing audio code; never reference an audio file that does not exist in `public/` (guard with `getStaticFiles()`), and never replace the generated `public/bgm.wav` by hand.
+- Code-synthesized audio is electronic by nature (pads, plucks, drums, risers, impacts). Narration or singing needs an external TTS/vocal model — say so instead of pretending to synthesize it.
 
 ## Standard iteration loop
 
@@ -73,8 +80,8 @@ node node_modules/@remotion/cli/remotion-cli.js render src/index.ts <composition
 - The timeline seeks the live composition; `渲染此帧` produces a still, `导出成片` opens the confirmation dialog and only then posts `POST /api/milkyfrog-remotion/render` with `kind:'video'`.
 - `智能体` tab's 自然语言微调 posts to `/api/milkyfrog-remotion/followup`, which calls `agent.followup()` — that is how the panel wakes you. Every follow-up revokes export approval.
 - 审查 tab shows the phase (`empty/draft/preview_ready/iterating/approved/rendering/done`), a change log built from source diffs (up to 20 entries) with 回滚 buttons, and the export confirmation panel.
-- `智能体` tab's 常用指令 has 29 prompts in five groups; only 8 featured chips show, click `展开全部指令` to open the rest. Clicking any chip only fills the 自然语言微调 box; it never sends automatically.
+- `智能体` tab's 常用指令 groups its prompt chips in five groups (incl. 代码合成配乐并卡点); only the featured chips show, click `展开全部指令` to open the rest. Clicking any chip only fills the 自然语言微调 box; it never sends automatically.
 - `提示词` tab loads preset Markdown docs from the plugin's `prompts/` directory plus the user library via `GET /api/milkyfrog-remotion/prompts`. It can search, preview, copy or fill a doc into the fine-tune box, and import a local `.md`/`.txt` file (≤512 KB) either 保存到我的提示词库 (written to `%USERPROFILE%\.dsh\milkyfrog-remotion\prompts\`, survives upgrades) or 仅本次使用 (current browser page only).
 - Step log mirrors the Host's build/render log for review; a second conversation opening the same project sees `项目被另一个对话占用` instead of racing it.
 - Workbench additions: 无项目时可直接「选择项目目录」；`画幅` 页签提供目录浏览、最近 6 个项目、回车/失焦确认路径。顶栏下拉切换 `Root.tsx` 里的 Composition。空格播放/暂停、←/→ 逐帧、J/K/L 快退/播放/快进（仅在面板内生效；焦点在输入框或按钮上时不触发）。渲染中再次点渲染会自动进入「渲染队列」，按序执行且可取消。`审查 → 诊断` 显示 Host/预览/最近错误，可复制诊断信息或重新编译。
-- Creation additions: `项目` 页签支持模板中心创建新工程（脉冲标题 / 竖版社交卡片 / 产品发布），创建后自动在后台 `npm install`（首次 1–3 分钟，可取消），装完自动出预览；打开的工程缺依赖时预览区有「安装依赖」按钮。`素材` 页签可上传/预览/复制/删除 `public/` 素材。`场景` 页签解析 `<Sequence>` / `<Track>` / `TransitionSeries` 场景大纲与时间轴，可修改场景起始帧/持续帧；属性面板可改 Composition 宽高/帧率/总帧数。`审查` 页签新增渲染历史与单条变更 Diff 查看，变更可逐条回滚。
+- Creation additions: `项目` 页签支持模板中心创建新工程（脉冲标题 / 竖版社交卡片 / 产品发布 / 三维场景），创建后自动在后台 `npm install`（首次 1–3 分钟，可取消），装完自动出预览；打开的工程缺依赖时预览区有「安装依赖」按钮。脉冲标题与三维场景自带程序化配乐（标题随拍点起伏），创建时就会生成 `public/bgm.wav`。`素材` 页签可上传/预览/复制/删除 `public/` 素材。`场景` 页签解析 `<Sequence>` / `<Track>` / `TransitionSeries` 场景大纲与时间轴，可修改场景起始帧/持续帧；属性面板可改 Composition 宽高/帧率/总帧数。`审查` 页签新增渲染历史与单条变更 Diff 查看，变更可逐条回滚。
